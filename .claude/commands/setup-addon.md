@@ -1,5 +1,5 @@
 ---
-description: Turn this template into your add-on - rename every placeholder in place, swap in the add-on README, smoke-test on both Blenders and build
+description: Turn this template into your add-on - rename every placeholder in place, swap in the add-on README, smoke-test on all three Blenders and build
 argument-hint: "<display name, e.g. Light Linker>"
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep
 ---
@@ -51,15 +51,16 @@ grep -rn --exclude-dir=.git --exclude-dir=build --exclude-dir=.claude -e "addon_
 
 ## 4. Test and build
 
-Check the paths in the "Blender installs" section of `CLAUDE.md` exist (`"<BLENDER_MIN>" --version`, same for `BLENDER_LATEST`). If one is wrong on this machine, ask for the right path and update that section.
+Check the paths in the "Blender installs" section of `CLAUDE.md` exist (`"<BLENDER_MIN>" --version`, same for `BLENDER_LTS` and `BLENDER_LATEST`). If one is wrong on this machine, ask for the right path and update that section.
 
 ```
 "<BLENDER_MIN>" --background --factory-startup --python tests/test_blender_smoke.py
+"<BLENDER_LTS>" --background --factory-startup --python tests/test_blender_smoke.py
 "<BLENDER_LATEST>" --background --factory-startup --python tests/test_blender_smoke.py
 python build.py package --clean
 ```
 
-Both runs must print `SMOKE OK: <package> (N operators)`, and `build/` must hold one `<Name-Hyphenated>-v<version>.zip`. If it ships on the extensions platform, also run `python build.py package --extension` and confirm the `-extension.zip`.
+All three runs must print `SMOKE OK: <package> (N operators)`, and `build/` must hold one `<Name-Hyphenated>-v<version>.zip`. If it ships on the extensions platform, also run `python build.py package --extension` and confirm the `-extension.zip`.
 
 ## 5. Git (optional)
 

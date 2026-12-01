@@ -7,7 +7,7 @@ description: Where to look things up for Blender 5.0+ add-on work - the Python A
 
 Fastest first: the running build knows its own API better than any page.
 
-`<BLENDER_MIN>` and `<BLENDER_LATEST>` below are the two paths in the "Blender installs" section of `CLAUDE.md`.
+`<BLENDER_MIN>`, `<BLENDER_LTS>` and `<BLENDER_LATEST>` below are the three paths in the "Blender installs" section of `CLAUDE.md`.
 
 ## 1. Ask Blender
 
@@ -28,7 +28,7 @@ Check against `BLENDER_MIN`, the minimum, not only the newest installed build.
 | What | URL |
 | --- | --- |
 | Current API | <https://docs.blender.org/api/current/> |
-| A specific version | <https://docs.blender.org/api/5.0/> (also `/5.1/`, `/5.2/`) |
+| A specific version | <https://docs.blender.org/api/5.0/> (also `/5.1/`, `/5.2/`, `/5.3/`) |
 | One type | `https://docs.blender.org/api/current/bpy.types.UILayout.html` |
 | One operator module | `https://docs.blender.org/api/current/bpy.ops.object.html` |
 | Properties | <https://docs.blender.org/api/current/bpy.props.html> |
@@ -51,6 +51,7 @@ Python API changes per release, the place to look when something broke:
 - <https://developer.blender.org/docs/release_notes/5.0/python_api/>
 - <https://developer.blender.org/docs/release_notes/5.1/python_api/>
 - <https://developer.blender.org/docs/release_notes/5.2/python_api/>
+- <https://developer.blender.org/docs/release_notes/5.3/python_api/>
 
 The old wiki.blender.org release notes are archived; do not cite them.
 

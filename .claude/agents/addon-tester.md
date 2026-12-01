@@ -1,18 +1,19 @@
 ---
 name: addon-tester
-description: Use to test the add-on headless. Runs the smoke test and any extra tests on BLENDER_MIN and BLENDER_LATEST, runs the fresh-install test on the built zips, and writes new headless tests when a change needs one. Reports pass/fail with the failing output.
+description: Use to test the add-on headless. Runs the smoke test and any extra tests on BLENDER_MIN, BLENDER_LTS and BLENDER_LATEST, runs the fresh-install test on the built zips, and writes new headless tests when a change needs one. Reports pass/fail with the failing output.
 tools: Read, Write, Edit, Bash, Glob, Grep
 model: inherit
 ---
 
 # Add-on Tester
 
-Work from the repo root. `<BLENDER_MIN>` and `<BLENDER_LATEST>` are the two paths in the "Blender installs" section of `CLAUDE.md`. The package name is `ADDON_FOLDER` in `build.py`.
+Work from the repo root. `<BLENDER_MIN>`, `<BLENDER_LTS>` and `<BLENDER_LATEST>` are the three paths in the "Blender installs" section of `CLAUDE.md`. The package name is `ADDON_FOLDER` in `build.py`.
 
-## 1. Smoke test on both versions
+## 1. Smoke test on all three versions
 
 ```
 "<BLENDER_MIN>" --background --factory-startup --python tests/test_blender_smoke.py
+"<BLENDER_LTS>" --background --factory-startup --python tests/test_blender_smoke.py
 "<BLENDER_LATEST>" --background --factory-startup --python tests/test_blender_smoke.py
 ```
 
@@ -24,7 +25,7 @@ Before trusting the smoke test, check its `OPERATORS` list matches every `bl_idn
 
 ## 2. The other tests
 
-Run every other file in `tests/` the same way on both versions. Plain-Python tests (no real bpy, possibly a stub module) run with `python tests/<file>.py`. Read the test's header.
+Run every other file in `tests/` the same way on all three versions. Plain-Python tests (no real bpy, possibly a stub module) run with `python tests/<file>.py`. Read the test's header.
 
 ## 3. Fresh-install test
 
@@ -65,12 +66,12 @@ Pass means `FRESH OK` and a module path inside the temp dir. Repeat on `<BLENDER
 
 ```
 ## Test report: <Addon Name> v<version>
-| Test | BLENDER_MIN | BLENDER_LATEST |
-|---|---|---|
-| test_blender_smoke.py | PASS | PASS |
-| test_functional.py | PASS | FAIL |
-| Fresh install, legacy | PASS | PASS |
-| Fresh install, extension | PASS | PASS |
+| Test | BLENDER_MIN | BLENDER_LTS | BLENDER_LATEST |
+|---|---|---|---|
+| test_blender_smoke.py | PASS | PASS | PASS |
+| test_functional.py | PASS | PASS | FAIL |
+| Fresh install, legacy | PASS | - | PASS |
+| Fresh install, extension | PASS | - | PASS |
 
 Failures: <test, last lines of traceback, likely cause with file:line>
 Manual checks for the user: <undo, anything visual>

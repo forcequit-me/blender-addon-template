@@ -7,7 +7,7 @@ Check the dev environment and report each item as OK or MISSING with the fix. Do
 
 | Check | How |
 |---|---|
-| Blender at `BLENDER_MIN` and `BLENDER_LATEST` | Read both paths from the "Blender installs" section of `CLAUDE.md`, then `"<BLENDER_MIN>" --version` and the same for `BLENDER_LATEST`. The two bracket the supported range. If a path is wrong on this machine, find the install (Windows `C:/Program Files/Blender Foundation/Blender X.Y/blender.exe`, macOS `/Applications/Blender.app/Contents/MacOS/Blender`, Linux wherever it was unpacked) and offer to update `CLAUDE.md`. |
+| Blender at `BLENDER_MIN`, `BLENDER_LTS` and `BLENDER_LATEST` | Read the three paths from the "Blender installs" section of `CLAUDE.md`, then `"<BLENDER_MIN>" --version` and the same for the other two. They are the test versions: the minimum, the LTS and the newest release. If a path is wrong on this machine, find the install (Windows `C:/Program Files/Blender Foundation/Blender X.Y/blender.exe`, macOS `/Applications/Blender.app/Contents/MacOS/Blender`, Linux wherever it was unpacked) and offer to update `CLAUDE.md`. |
 | Python on PATH | `python --version` (or `python3` on macOS and Linux). Runs `build.py` and any plain-Python tests. |
 | git | `git --version`. Optional, but `/check-addon` reads `git status`. |
 | Blender MCP (for live testing, optional) | Call `mcp__blender__get_addon_status`. If it fails: `uvx --version` must work (the server runs as `uvx blender-mcp`), `claude mcp list` should show `blender`, and inside Blender the BlenderMCP add-on must be enabled and connected from its sidebar tab. |

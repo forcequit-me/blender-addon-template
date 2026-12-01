@@ -9,17 +9,17 @@ Once you run `/setup-addon`, this README is replaced by your add-on's own README
 ## Prerequisites
 
 - [Claude Code](https://docs.claude.com/en/docs/claude-code/overview)
-- Blender 5.0 or newer. Two versions installed is best, the oldest you support and the newest, so you can test both.
+- Blender 5.0 or newer. Three versions installed is best, the oldest you support, the current LTS and the newest release, so you can test all three.
 - Python 3.10 or newer on your PATH, to run `build.py` and the hooks.
 - Optional: the [Blender MCP server](https://github.com/ahujasid/blender-mcp) for live testing in a running Blender. It needs [uv](https://docs.astral.sh/uv/) (for `uvx`) and the Blender MCP add-on enabled in Blender. The live commands (`/test-in-blender`, `/live-dev`, `/inspect-scene`, `/create-test-scene`) need it; everything else works without it.
 
 ## Quick start
 
 1. Copy this folder, or use it as a GitHub template, and name the copy after your add-on.
-2. Open `CLAUDE.md` and set the two Blender paths under "Blender installs" for your machine.
+2. Open `CLAUDE.md` and set the three Blender paths under "Blender installs" for your machine.
 3. Open the folder in Claude Code and run `/setup-blender-dev` to check your machine has what it needs.
 4. Run `/setup-addon`. It asks for your add-on's name and renames the placeholders (`addon_name`, `ADDON_NAME_`, `Addon Name`, `Your Name`) everywhere, including the folder.
-5. Run `/test-addon`. The smoke test must print `SMOKE OK` on both Blenders.
+5. Run `/test-addon`. The smoke test must print `SMOKE OK` on all three Blenders.
 6. Build something: `/new-operator`, `/new-panel`, or just describe what you want.
 7. `/check-addon` before you ship, then `/build`.
 
@@ -51,7 +51,7 @@ The links footer is an optional row of icon buttons (your website, your bug repo
 | `/setup-blender-dev` | Check this machine has everything the workflow needs |
 | `/new-operator` | Add an operator using the template's patterns |
 | `/new-panel` | Add a panel or sub-panel |
-| `/test-addon` | Run the headless tests on both Blenders |
+| `/test-addon` | Run the headless tests on all three Blenders |
 | `/check-addon` | Run the after-change checklist from CLAUDE.md and report pass or fail per step |
 | `/build` | Build the zip with build.py and check what is in it |
 | `/bump-version` | Set a new version in bl_info and the manifest together, then rebuild |

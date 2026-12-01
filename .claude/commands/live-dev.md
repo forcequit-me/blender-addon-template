@@ -39,4 +39,4 @@ Blender keeps classes registered from the previous load if `unregister()` fails.
 
 ## Finish
 
-Run `/test-addon` for the headless tests on `BLENDER_MIN` and `BLENDER_LATEST`, then `/check-addon` before committing. Ask whether to delete the scratch scene.
+Run `/test-addon` for the headless tests on `BLENDER_MIN`, `BLENDER_LTS` and `BLENDER_LATEST`, then `/check-addon` before committing. Ask whether to delete the scratch scene.

@@ -86,4 +86,4 @@ Budget: a fraction of a millisecond. For scale: a scan of 16,000 data blocks for
 - Under 100 ms for a click: leave it.
 - Algorithm first (a list membership test in a loop, a nested scan of `bpy.data`), then API choice (operators to direct access, `batch_remove`, numpy), then caching.
 - Write the measured number in a comment next to any code that exists only for speed, so nobody "simplifies" it away.
-- Run the smoke tests on `BLENDER_MIN` and `BLENDER_LATEST` after the change.
+- Run the smoke tests on `BLENDER_MIN`, `BLENDER_LTS` and `BLENDER_LATEST` after the change.

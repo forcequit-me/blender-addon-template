@@ -46,14 +46,15 @@ Every renamed name must still be found by `grep`: after a rename, search for the
 
 ## Blender installs
 
-Edit these two lines for your machine. The commands in `.claude/` read "the Blender paths in CLAUDE.md" from here.
+Edit these three lines for your machine. The commands in `.claude/` read "the Blender paths in CLAUDE.md" from here.
 
 ```
 BLENDER_MIN = C:/Program Files/Blender Foundation/Blender 5.0/blender.exe
-BLENDER_LATEST = C:/Program Files/Blender Foundation/Blender 5.2/blender.exe
+BLENDER_LTS = C:/Program Files/Blender Foundation/Blender 5.2/blender.exe
+BLENDER_LATEST = C:/Program Files/Blender Foundation/Blender 5.3/blender.exe
 ```
 
-BLENDER_MIN is the oldest version you support, BLENDER_LATEST the newest you test on. Together they bracket the supported range. On macOS the path looks like `/Applications/Blender.app/Contents/MacOS/Blender`. On Linux it is wherever you unpacked Blender, for example `~/blender-5.2/blender`.
+BLENDER_MIN is the oldest version you support, BLENDER_LTS the current long-term support release (most users sit on it), BLENDER_LATEST the newest release. Test on all three. If two are the same version, point both lines at the same path. On macOS the path looks like `/Applications/Blender.app/Contents/MacOS/Blender`. On Linux it is wherever you unpacked Blender, for example `~/blender-5.3/blender`.
 
 ## Versions and install types
 
@@ -84,10 +85,11 @@ python build.py version 1.2.0                      set the version in bl_info an
 
 ## Testing
 
-Run from the project root, on both Blenders:
+Run from the project root, on all three Blenders:
 
 ```
 "<BLENDER_MIN>" --background --factory-startup --python tests/test_blender_smoke.py
+"<BLENDER_LTS>" --background --factory-startup --python tests/test_blender_smoke.py
 "<BLENDER_LATEST>" --background --factory-startup --python tests/test_blender_smoke.py
 ```
 
@@ -100,7 +102,7 @@ Each must print `SMOKE OK`. The smoke test enables the add-on, checks every oper
 
 ## After changing the add-on
 
-1. Smoke test (and any other tests) on BLENDER_MIN and BLENDER_LATEST.
+1. Smoke test (and any other tests) on BLENDER_MIN, BLENDER_LTS and BLENDER_LATEST.
 2. `python build.py package --clean` (and `--extension` if you ship one), then a fresh-install test.
 3. README "How to use" still matches the panel: every visible control, in the order the user meets it, with the exact labels.
 4. Tooltips, report messages and the bl_info description are still true.

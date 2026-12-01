@@ -11,7 +11,7 @@ The MCP drives the user's **real, running Blender**: their preferences, their in
 
 - Start with `get_addon_status` to read `blender_version`, then `get_scene_info` before changing anything.
 - Do not edit or delete the user's data. Make a new scene or ask before touching the open file. Name test objects `Test_...` and remove them when done.
-- The live Blender runs the **installed** copy of an add-on, not the repo copy, unless you load the repo copy (`/live-dev`). Headless runs with `--factory-startup` (see `blender-version-targeting`) are what prove the repo code works on `BLENDER_MIN` and `BLENDER_LATEST`. Use MCP for questions and visual checks.
+- The live Blender runs the **installed** copy of an add-on, not the repo copy, unless you load the repo copy (`/live-dev`). Headless runs with `--factory-startup` (see `blender-version-targeting`) are what prove the repo code works on `BLENDER_MIN`, `BLENDER_LTS` and `BLENDER_LATEST`. Use MCP for questions and visual checks.
 - Keep each `execute_blender_code` call small and print what you need.
 
 ## Look things up instead of guessing

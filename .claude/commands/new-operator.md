@@ -45,6 +45,6 @@ class <PREFIX>_OT_<name>(bpy.types.Operator):
 3. Add the button to the panel where it belongs, above the links sub-panel. Rarely used? Put it in the Settings section (see `/new-panel`).
 4. Add the idname to `OPERATORS` in `tests/test_blender_smoke.py`.
 5. Add the button to the README's "How to use" (`README.md`, or `ADDON_README.md` before `/setup-addon`), in panel order, with the exact label.
-6. Run the smoke test on `BLENDER_MIN` and `BLENDER_LATEST` (`/test-addon`).
+6. Run the smoke test on `BLENDER_MIN`, `BLENDER_LTS` and `BLENDER_LATEST` (`/test-addon`).
 
 Remind the user to check Ctrl+Z on it in a real Blender window.

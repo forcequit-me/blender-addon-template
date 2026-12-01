@@ -1,13 +1,13 @@
 ---
 name: blender-version-targeting
-description: How this template targets one minimum Blender version (5.0 by default) with no compat layer, and how it ships both as a legacy zip and on extensions.blender.org. Use when setting bl_info "blender" or the manifest's blender_version_min, when unsure whether an API exists in the minimum version, when tempted to add a version check or compat.py, when testing on BLENDER_MIN and BLENDER_LATEST, or when a question comes up about legacy install versus the extensions platform.
+description: How this template targets one minimum Blender version (5.0 by default) with no compat layer, and how it ships both as a legacy zip and on extensions.blender.org. Use when setting bl_info "blender" or the manifest's blender_version_min, when unsure whether an API exists in the minimum version, when tempted to add a version check or compat.py, when testing on BLENDER_MIN, BLENDER_LTS and BLENDER_LATEST, or when a question comes up about legacy install versus the extensions platform.
 ---
 
 # Blender version targeting
 
 One minimum, no branches. The template targets **Blender 5.0 and newer** by default. To pick another minimum, change bl_info `"blender"`, the manifest `blender_version_min`, the guard in `register()` and `BLENDER_MIN` in `CLAUDE.md` together.
 
-`<BLENDER_MIN>` and `<BLENDER_LATEST>` below are the two paths in the "Blender installs" section of `CLAUDE.md`: the oldest Blender you support and the newest you test on.
+`<BLENDER_MIN>`, `<BLENDER_LTS>` and `<BLENDER_LATEST>` below are the three paths in the "Blender installs" section of `CLAUDE.md`: the oldest Blender you support, the current LTS and the newest release.
 
 ## Rules
 
@@ -73,18 +73,31 @@ formats = [i.identifier for i in items]
 | `CompositorNodeMixRGB` | not in 5.0 or 5.2; check `hasattr(bpy.types, "CompositorNodeX")` before `nodes.new` |
 | `BLENDER_EEVEE_NEXT` (4.2 to 4.5) | `BLENDER_EEVEE` |
 
-For each release, read the Python API notes: https://developer.blender.org/docs/release_notes/5.0/python_api/ (swap 5.1, 5.2).
+For each release, read the Python API notes: https://developer.blender.org/docs/release_notes/5.0/python_api/ (swap 5.1, 5.2, 5.3).
 
-## Test on BLENDER_MIN and BLENDER_LATEST
+## What 5.3 changed for add-ons
 
-The two bracket the supported range. From the repo root:
+- The compositor is a stack of effects, `scene.compositor_effects`, managed in a Compositor tab of the Properties editor. A node group can only be used as an effect when `allow_usage_in_scene_compositor_effect` is set on it. `scene.compositing_node_group` still works but goes in 6.0. Code that adds a compositor step on 5.0 to 5.2 needs an effect on 5.3; pick the path by whether `compositor_effects` exists on `Scene.bl_rna.properties`, not by version number.
+- The Principled BSDF gained two inputs, Transmission Dispersion Scale and Transmission Dispersion Abbe Number. Code that walks its inputs by index or copies a fixed list of them sees two more.
+- New settings: `cycles.preview_denoising_upscale_quality`, `eevee.time_limit`, `render.use_compositor_frames_cache`, and an `interop_id` on colour spaces. `interop_id` reads `NONE` when no colour space is set and cannot be set back to `NONE`, so code that snapshots and restores settings must skip it.
+- Colour spaces can be renamed on file load to match the current OpenColorIO config. Compare them by name with that in mind.
+- `bpy.data.all_ids` returns IDs in a different order. Do not rely on its order.
+- Blender ends enum labels and `poll_message_set` text with a full stop. Write them without one: 5.3 adds it, 5.0 to 5.2 show the text as written.
+- `GPUBatch.draw_instanced` changed; check its signature before using it.
+- Vulkan is the default GPU backend on Windows. Check `gpu` draw handlers on 5.3 in a real window.
+- `world.use_nodes` still works, but like `Material.use_nodes` it is planned for removal in 6.0.
+
+## Test on BLENDER_MIN, BLENDER_LTS and BLENDER_LATEST
+
+The minimum, the current LTS and the newest release. From the repo root:
 
 ```text
 "<BLENDER_MIN>" --background --factory-startup --python tests/test_blender_smoke.py
+"<BLENDER_LTS>" --background --factory-startup --python tests/test_blender_smoke.py
 "<BLENDER_LATEST>" --background --factory-startup --python tests/test_blender_smoke.py
 ```
 
-Both must print `SMOKE OK`. `--factory-startup` stops a copy of the add-on installed in your own Blender from shadowing the repo copy. Undo and anything drawn in a window cannot be tested headless.
+All three must print `SMOKE OK`. `--factory-startup` stops a copy of the add-on installed in your own Blender from shadowing the repo copy. Undo and anything drawn in a window cannot be tested headless.
 
 ## Legacy zip and extensions platform
 

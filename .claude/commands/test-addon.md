@@ -1,21 +1,22 @@
 ---
-description: Run the add-on's headless tests on BLENDER_MIN and BLENDER_LATEST, and optionally the fresh-install test on the built zips
+description: Run the add-on's headless tests on BLENDER_MIN, BLENDER_LTS and BLENDER_LATEST, and optionally the fresh-install test on the built zips
 argument-hint: "[fresh]"
 allowed-tools: Bash, Read, Glob, Grep, Edit
 ---
 
-Run every test for the add-on on both Blenders, from the repo root. `<BLENDER_MIN>` and `<BLENDER_LATEST>` are the paths in the "Blender installs" section of `CLAUDE.md`; the package is `ADDON_FOLDER` in `build.py`.
+Run every test for the add-on on all three Blenders, from the repo root. `<BLENDER_MIN>`, `<BLENDER_LTS>` and `<BLENDER_LATEST>` are the paths in the "Blender installs" section of `CLAUDE.md`; the package is `ADDON_FOLDER` in `build.py`.
 
 1. **Operator list up to date.** Compare `OPERATORS` in `tests/test_blender_smoke.py` with every operator `bl_idname` in the package. Add missing ones, remove deleted ones, and say what you changed.
 
-2. **Smoke test, both versions:**
+2. **Smoke test, all three versions:**
    ```
    "<BLENDER_MIN>" --background --factory-startup --python tests/test_blender_smoke.py
+   "<BLENDER_LTS>" --background --factory-startup --python tests/test_blender_smoke.py
    "<BLENDER_LATEST>" --background --factory-startup --python tests/test_blender_smoke.py
    ```
    Pass = output contains `SMOKE OK`. It also asserts bl_info and the manifest agree on name, version and minimum Blender. Keep `--factory-startup`: without it a copy of the add-on installed in your own Blender shadows the repo copy.
 
-3. **Extra tests.** Run every other file in `tests/` the same way on both versions. Plain-Python tests (no real bpy, possibly a stub module) run with `python tests/<file>.py`. Read the test's header.
+3. **Extra tests.** Run every other file in `tests/` the same way on all three versions. Plain-Python tests (no real bpy, possibly a stub module) run with `python tests/<file>.py`. Read the test's header.
 
 4. **Fresh install** (when `$ARGUMENTS` says `fresh`, or before a release). Build first (`/build both`, or just legacy), then install each zip into a throwaway Blender config, so your real one is never touched. Put the script and temp dirs in a temp or scratchpad folder, not the repo.
 

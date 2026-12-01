@@ -3,11 +3,11 @@ description: Run the after-change checklist on the add-on and report pass/fail p
 allowed-tools: Bash, Read, Grep, Glob
 ---
 
-Run the after-change checklist on this add-on, from the repo root. `<BLENDER_MIN>` and `<BLENDER_LATEST>` are the paths in the "Blender installs" section of `CLAUDE.md`; the package is `ADDON_FOLDER` in `build.py`. This command checks and reports; fix nothing unless asked.
+Run the after-change checklist on this add-on, from the repo root. `<BLENDER_MIN>`, `<BLENDER_LTS>` and `<BLENDER_LATEST>` are the paths in the "Blender installs" section of `CLAUDE.md`; the package is `ADDON_FOLDER` in `build.py`. This command checks and reports; fix nothing unless asked.
 
 Start with `git log --oneline -5` and `git status --short` (if the repo uses git) so you know what changed.
 
-1. **Tests on BLENDER_MIN and BLENDER_LATEST.** Follow `/test-addon`: operator list current, smoke test prints `SMOKE OK` on both, then every other test in `tests/`.
+1. **Tests on BLENDER_MIN, BLENDER_LTS and BLENDER_LATEST.** Follow `/test-addon`: operator list current, smoke test prints `SMOKE OK` on all three, then every other test in `tests/`.
 
 2. **Rebuild clean.** `python build.py package --clean`; `build/` must hold one zip at the bl_info version. If you ship on the extensions platform, also `python build.py package --extension`. Then the fresh-install test from `/test-addon` on each zip.
 
@@ -27,7 +27,7 @@ Start with `git log --oneline -5` and `git status --short` (if the repo uses git
 ## Check: <Addon Name> v<version>
 | # | Step | Result | Notes |
 |---|---|---|---|
-| 1 | Tests BLENDER_MIN / BLENDER_LATEST | PASS | smoke + test_functional |
+| 1 | Tests BLENDER_MIN / BLENDER_LTS / BLENDER_LATEST | PASS | smoke + test_functional |
 | 2 | Build + fresh install | PASS | Addon-Name-v0.1.0.zip |
 | 3 | README matches panel | FAIL | "Clear All" is "Clear List" in the panel |
 ...

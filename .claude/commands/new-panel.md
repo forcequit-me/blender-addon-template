@@ -42,6 +42,6 @@ class <PREFIX>_PT_settings(bpy.types.Panel):
 1. Add the class to `panels.py`.
 2. Add it to `classes` in `__init__.py`, after its parent.
 3. Update the README's "How to use" (`README.md`, or `ADDON_README.md` before `/setup-addon`) so it lists every control in the order the user meets it, with exact labels.
-4. Run the smoke test on `BLENDER_MIN` and `BLENDER_LATEST` (`/test-addon`).
+4. Run the smoke test on `BLENDER_MIN`, `BLENDER_LTS` and `BLENDER_LATEST` (`/test-addon`).
 
 Consider asking the `ui-designer` agent to review the result.
