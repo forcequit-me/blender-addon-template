@@ -98,6 +98,7 @@ Each must print `SMOKE OK`. The smoke test enables the add-on, checks every oper
 - `--factory-startup` is required. Without it, a copy of the add-on installed in your own Blender can load instead of the repo copy, and you end up testing the wrong code.
 - In test scripts, `bpy.ops.wm.read_factory_settings()` switches add-ons off. Enable the add-on again after every reset.
 - Undo cannot be tested headless. Check Ctrl+Z in a real Blender window.
+- Turn the splash screen off in Blender windows you open for testing, so it doesn't cover the UI or screenshots. Leave your own config alone: on a throwaway config (`BLENDER_USER_RESOURCES` set to a temp folder), run Blender once in the background with `bpy.context.preferences.view.show_splash = False` and `bpy.ops.wm.save_userpref()` before opening the window. For a `--factory-startup` window, add `--python-expr "import bpy; bpy.context.preferences.view.show_splash=False"`, because factory settings don't keep it. Headless `--background` runs never show one.
 - A fresh-install test: point `BLENDER_USER_RESOURCES` at an empty temp folder so your real config is not touched. Then install the legacy zip with `bpy.ops.preferences.addon_install` and enable it, or install the extension zip with `blender --command extension install-file -r user_default -e <zip>`.
 
 ## After changing the add-on
